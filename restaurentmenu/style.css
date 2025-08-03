@@ -1,0 +1,122 @@
+/* ---------- CSS Variables ---------- */
+:root {
+    --clr-primary: #ff6b6b;
+    --clr-primary-dark: #e63946;
+    --clr-bg: #fff8f3;
+    --clr-text: #2d2d2d;
+    --clr-light: #f8f9fa;
+    --radius: 12px;
+    --shadow: 0 4px 20px rgba(0,0,0,.08);
+    --font: 'Poppins', sans-serif;
+}
+
+/* ---------- Base ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: var(--font);
+    background: var(--clr-bg);
+    color: var(--clr-text);
+    line-height: 1.6;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    text-align: center;
+    padding: 100px 20px 60px;
+    background: linear-gradient(135deg, var(--clr-primary), var(--clr-primary-dark));
+    color: #fff;
+}
+.hero h1 {
+    font-size: 2.8rem;
+    margin-bottom: .4em;
+}
+.hero p {
+    font-size: 1.2rem;
+    opacity: .9;
+}
+
+/* ---------- Filters ---------- */
+.filters {
+    max-width: 900px;
+    margin: -30px auto 40px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 0 20px;
+}
+.filters button {
+    border: none;
+    background: #fff;
+    padding: 10px 24px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: .3s;
+}
+.filters button:hover,
+.filters button.active {
+    background: var(--clr-primary);
+    color: #fff;
+}
+
+/* ---------- Menu Grid ---------- */
+.menu-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+    display: grid;
+    gap: 30px;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+.dish-card {
+    background: #fff;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform .3s;
+}
+.dish-card:hover {
+    transform: translateY(-6px);
+}
+.dish-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+.dish-card .info {
+    padding: 20px;
+}
+.dish-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: .25em;
+}
+.dish-card .price {
+    float: right;
+    font-weight: 600;
+    color: var(--clr-primary-dark);
+}
+.dish-card p {
+    font-size: .95rem;
+    opacity: .75;
+    margin-top: 8px;
+}
+
+/* ---------- Footer ---------- */
+footer {
+    text-align: center;
+    padding: 30px 20px;
+    font-size: .9rem;
+    color: #777;
+    background: var(--clr-light);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 500px) {
+    .hero h1 { font-size: 2.2rem; }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "name": "soup",
+    "category": "beginner",
+    "price": 299.0,
+    "description": "a hot knoor soup"
+  },
+  {
+    "name": "chicken wings",
+    "category": "starter",
+    "price": 300.0,
+    "description": "a soft and fresh chicen slices"
+  },
+  {
+    "name": "mutton biryani",
+    "category": "main course",
+    "price": 499.0,
+    "description": "a crunchy juicy tendered mutton pieces"
+  },
+  {
+    "name": "apricot delight",
+    "category": "desserts",
+    "price": 250.0,
+    "description": "sugar free"
+  }
+]

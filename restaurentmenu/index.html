@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Our Menu – The Gourmet Place</title>
+    <link rel="stylesheet" href="style.css"/>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Hero -->
+    <header class="hero">
+        <h1>Our Exquisite Menu</h1>
+        <p>Fresh ingredients, vibrant flavours, unforgettable moments.</p>
+    </header>
+
+    <!-- Filter buttons (built automatically by JS) -->
+    <nav id="filters" class="filters"></nav>
+
+    <!-- Menu grid -->
+    <main id="menu-grid" class="menu-grid"></main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 The Gourmet Place – made with ❤️ and spice</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+    (async () => {
+        // 1. Load menu
+        const menu = await fetch('menu.json').then(r => r.json());
+
+        // 2. Render category buttons
+        const categories = [...new Set(menu.map(d => d.category))];
+        const filters = document.getElementById('filters');
+        categories.unshift('All');
+        filters.innerHTML = categories.map(cat =>
+            `<button data-cat="${cat}">${cat}</button>`).join('');
+        filters.addEventListener('click', e => {
+            if (e.target.tagName !== 'BUTTON') return;
+            document.querySelectorAll('#filters button').forEach(b => b.classList.remove('active'));
+            e.target.classList.add('active');
+            render(e.target.dataset.cat);
+        });
+
+        // 3. Render grid
+        const grid = document.getElementById('menu-grid');
+        function render(filter = 'All') {
+            const list = filter === 'All' ? menu : menu.filter(d => d.category === filter);
+            grid.innerHTML = list.map(dish => `
+                <article class="dish-card">
+                    <img src="dishes/${dish.name}.jpg" alt="${dish.name}" loading="lazy"
+                         onerror="this.src='https://via.placeholder.com/400x300?text=${encodeURIComponent(dish.name)}'">
+                    <div class="info">
+                        <h3>${dish.name}</h3>
+                        <span class="price">$${dish.price.toFixed(2)}</span>
+                        <p>${dish.description}</p>
+                    </div>
+                </article>
+            `).join('');
+        }
+        render();
+        // Auto-activate first button
+        filters.firstElementChild.classList.add('active');
+    })();
+    </script>
+</body>
+</html>
